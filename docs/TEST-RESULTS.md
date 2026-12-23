@@ -1,6 +1,6 @@
 # Test results
 
-Version 0.1, tested on 23 December 2026.
+Version 0.1.1, tested on 23 December 2026. It differs from 0.1 only in its version number and About text.
 
 ## Automated tests
 
@@ -46,7 +46,8 @@ The app's own comparison of sysfs with raw descriptors agreed on 9 of 9 values.
 
 ## Build
 
-- The release APK is signed with the release key. Its first start, root refusal and root read were tested on the RG DDS. The other device checks above used builds of the same app code signed with a debug key.
+- Version 0.1.1 was installed over 0.1 on the RG DDS. It kept its Magisk permission, read the chip with root and showed the corrected About text.
+- First start and root refusal were tested with the release-signed 0.1. The other device checks above used debug-signed builds of the 0.1 app code.
 - Two clean builds of the same source on the same machine gave identical APKs.
 - Rebuilding the helper gave the same SHA-256.
 

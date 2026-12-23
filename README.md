@@ -27,8 +27,8 @@ These screenshots were taken on an RG DDS. The Android status bar is cropped out
 
 ## Install
 
-1. Download `BananaHealth-0.1.apk` from the [releases page](https://github.com/jesussaves-dev/BananaHealth/releases).
-2. Compare its SHA-256 with the `.sha256` file beside it. On a computer with both files in one folder: `sha256sum -c BananaHealth-0.1.apk.sha256`
+1. Download `BananaHealth-0.1.1.apk` from the [releases page](https://github.com/jesussaves-dev/BananaHealth/releases).
+2. Compare its SHA-256 with the `.sha256` file beside it. On a computer with both files in one folder: `sha256sum -c BananaHealth-0.1.1.apk.sha256`
 3. Open the APK on your device. Android may ask you to allow installs from your browser or file manager.
 
 Android 8.0 or later is required. The release is signed with the certificate whose SHA-256 is `fc40dd9a56a0862cc14344e7db1e855da604fd7e4bf8da28b3a518b83657083d`.
