@@ -20,6 +20,10 @@ final class UfsBackend extends Backend {
         return in.get("ufs.present").ok() || in.get("desc.device").ok();
     }
 
+    @Override String thirdSpare() {
+        return "Critical";
+    }
+
     @Override String kind() {
         return "UFS";
     }
@@ -71,7 +75,7 @@ final class UfsBackend extends Backend {
             true, "Health descriptor, bDeviceLifeTimeEstB", "The maker's second way of estimating wear. " + LIFE);
         writeBooster();
         code("pre_eol", "Spare blocks", Item.Gauge.SPARE, field("ufs.health.eol_info", health, 2, 1),
-            true, "Health descriptor, bPreEOLInfo", SPARE);
+            true, "Health descriptor, bPreEOLInfo", SPARE + "Critical: 90% is used." + BACK_UP);
         exceptions();
 
         androidHistory(in.get("ufs.boot.sectors_written"));
@@ -135,7 +139,7 @@ final class UfsBackend extends Backend {
             add("crosscheck", RAW, "Cross-check", differed == 0 ? Status.REPORTED : Status.FAILED,
                 differed == 0 ? compared + " of " + compared + " values agree" : differed + " of " + compared + " values differ",
                 "", "Kernel sysfs compared with raw descriptors",
-                "Two ways of asking the same chip. Agreement shows that the decoding is right. It cannot show "
+                "Two ways of asking the same chip. Agreement shows that the raw values were read correctly. It cannot show "
                 + "whether the chip's own firmware reports honestly.");
     }
 }

@@ -146,7 +146,7 @@ public class CoreTest {
         for (long bad : new long[] {0x0000, 0x1323, 0x0a23, 0x042f, -1, 0x10423}) assertNull(Decode.ufsDate(bad));
         assertEquals("UFS 3.1", Decode.ufsVersion(0x0310));
         assertEquals("UFS 2.2", Decode.ufsVersion(0x0220));
-        assertNull(Decode.ufsVersion(0));
+        for (long bad : new long[] {0, 0x04a0, 0x0a00, 0x040f, 0x10400}) assertNull(Decode.ufsVersion(bad));
         for (String bad : new String[] {"00/2021", "13/2021", "8/2021", ""}) assertNull(Decode.mmcDate(bad));
     }
 
@@ -256,9 +256,36 @@ public class CoreTest {
         assertEquals(Status.UNSUPPORTED, run(m).item("life_a").status);
         m.put("mmc.rev", "V\t0x7");
         assertEquals(Status.UNDEFINED, run(m).item("life_a").status);
-        m.put("mmc.life_time", "V\t0x01");
-        m.put("mmc.life_time", "V\t0x01 0x01 0x01");
-        assertEquals(Status.FAILED, run(m).item("life_a").status);
+        for (String bad : new String[] {"0x01", "0x01 0x01 0x01"}) {
+            m.put("mmc.life_time", "V\t" + bad);
+            assertEquals(bad, Status.FAILED, run(m).item("life_a").status);
+            assertEquals(bad, Status.FAILED, run(m).item("life_b").status);
+        }
+    }
+
+    @Test public void thirdSpareStageKeepsEachStandardsName() throws IOException {
+        Map<String, String> m = emmc();
+        m.put("mmc.pre_eol_info", "V\t0x03");
+        Item emmc = run(m).item("pre_eol");
+        assertEquals("Urgent", emmc.value);
+        assertFalse(emmc.explain, emmc.explain.contains("90%"));
+        Map<String, String> u = audit();
+        u.put("ufs.health.eol_info", "V\t0x03");
+        assertEquals("Critical", run(u).item("pre_eol").value);
+    }
+
+    @Test public void summaryNamesMissingHealthValues() throws IOException {
+        assertFalse(run(audit()).summary().contains("incomplete"));
+        for (String gone : new String[] {"D\t", "E\t", "V\t0x00", "V\t0xFF", "V\thello"}) {
+            Map<String, String> m = audit();
+            m.put("ufs.health.life_time_estimation_b", gone);
+            assertTrue(gone, run(m).summary().contains("incomplete. No usable value for: estimate B."));
+            m.put("ufs.health.life_time_estimation_a", gone);
+            assertTrue(gone, run(m).summary().contains("No usable value for: estimate A, estimate B."));
+            m = audit();
+            m.put("ufs.health.eol_info", gone);
+            assertTrue(gone, run(m).summary().contains("No usable value for: spare blocks."));
+        }
     }
 
     @Test public void unsupportedAndHiddenDevices() {

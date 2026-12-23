@@ -42,7 +42,7 @@ The helper sends only the UFS standard read query with opcode READ DESCRIPTOR, a
 | Pre-EOL (spare blocks) | `00`: undefined. `01`: normal. `02`: warning, 80% of reserved blocks used. `03`: critical, 90%. Others: reserved |
 | Manufacturing date | Two BCD bytes, month then year. `0423` is April 2023 |
 | Capacity | `qTotalRawDeviceCapacity` × 512 bytes, shown in decimal GB |
-| Specification | High byte is the major version, the next digit is the minor version |
+| Specification | BCD. High byte is the major version, the next digit is the minor version |
 | WriteBooster support | Bit 8 of the extended feature field. When clear, WriteBooster life is unsupported |
 
 When both sources are present, the app compares sysfs with the raw descriptors and reports how many values agree. Both come from the same chip firmware, so agreement rules out a decoding error in one path. It does not verify the firmware's claims.
@@ -51,7 +51,8 @@ When both sources are present, the app compares sysfs with the raw descriptors a
 
 | Value | Rule |
 |---|---|
-| Life estimates A and B, pre-EOL | Same codes as UFS; eMMC 5.0 and later |
+| Life estimates A and B | Same codes as UFS; eMMC 5.0 and later. The kernel prints them as a pair, and anything else is malformed |
+| Pre-EOL (spare blocks) | Same codes as UFS, but `03` is called urgent and has no stated percentage (JESD84-B51, table 105) |
 | Version | `EXT_CSD_REV`: 7 is 5.0, 8 is 5.1 |
 | Manufacturing date | As printed by the Linux kernel. eMMC stores the year in 4 bits, so the kernel infers the decade |
 | Capacity | Sector count × 512 bytes |

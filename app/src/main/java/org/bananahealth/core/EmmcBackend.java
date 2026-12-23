@@ -20,6 +20,10 @@ final class EmmcBackend extends Backend {
         return in.get("mmc.type").text.equals("MMC");
     }
 
+    @Override String thirdSpare() {
+        return "Urgent";
+    }
+
     @Override String kind() {
         return "eMMC";
     }
@@ -53,9 +57,10 @@ final class EmmcBackend extends Backend {
         Reading life = in.get("mmc.life_time");
         String[] ab = life.text.split(" +");
         boolean pair = life.ok() && ab.length == 2;
-        // A present but malformed pair stays malformed instead of being replaced silently.
-        Reading a = pair ? new Reading(life.state, ab[0]) : life.ok() ? life : orExt(life, LIFE_A);
-        Reading b = pair ? new Reading(life.state, ab[1]) : life.ok() ? life : orExt(life, LIFE_B);
+        // Anything but a pair is malformed: one number cannot say which estimate it is, and is not replaced silently.
+        Reading bad = new Reading(life.state, "malformed: " + life.text);
+        Reading a = pair ? new Reading(life.state, ab[0]) : life.ok() ? bad : orExt(life, LIFE_A);
+        Reading b = pair ? new Reading(life.state, ab[1]) : life.ok() ? bad : orExt(life, LIFE_B);
         code("life_a", "Flash, estimate A", Item.Gauge.WEAR, a, supported, "EXT_CSD byte 268, life time estimation A",
             "Often used for the SLC part of the flash, but each maker decides. " + LIFE);
         code("life_b", "Flash, estimate B", Item.Gauge.WEAR, b, supported, "EXT_CSD byte 269, life time estimation B",
@@ -63,7 +68,7 @@ final class EmmcBackend extends Backend {
         add("life_wb", HEALTH, "WriteBooster cache", Status.UNSUPPORTED, "Unsupported", "", "",
             "WriteBooster is a UFS feature. eMMC has no such field.");
         code("pre_eol", "Spare blocks", Item.Gauge.SPARE, orExt(in.get("mmc.pre_eol_info"), PRE_EOL), supported,
-            "EXT_CSD byte 267, PRE_EOL_INFO", SPARE);
+            "EXT_CSD byte 267, PRE_EOL_INFO", SPARE + "Urgent: the last stage. The standard gives no percentage for it." + BACK_UP);
 
         androidHistory(in.get("mmc.boot.sectors_written"));
         notExposed();

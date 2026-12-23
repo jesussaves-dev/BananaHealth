@@ -100,7 +100,7 @@ final class GaugeView extends View {
             paint.setColor(lit ? LAMP[i] : skin.dark ? 0xff0f0e13 : 0xffe9e2d4);
             c.drawRect(x + scale, y - r + scale, x + 2 * r - scale, y + r - scale, paint);
             paint.setColor(lit ? skin.title : skin.muted);
-            c.drawText(SPARE[i], x + 2 * r + skin.dp(6), y + skin.dp(5), paint);
+            c.drawText(lit ? item.value.toUpperCase(java.util.Locale.ROOT) : SPARE[i], x + 2 * r + skin.dp(6), y + skin.dp(5), paint);
         }
     }
 }

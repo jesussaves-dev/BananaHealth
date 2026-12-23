@@ -17,6 +17,9 @@ abstract class Backend {
 
     abstract String kind();
 
+    /** The standard's own name for pre-EOL code 3. */
+    abstract String thirdSpare();
+
     abstract void collect();
 
     static Status why(Reading r) {
@@ -52,7 +55,7 @@ abstract class Backend {
 
     void code(String id, String label, Item.Gauge gauge, Reading r, boolean supported, String source, String explain) {
         long n = r.number();
-        String decoded = gauge == Item.Gauge.WEAR ? Decode.lifeBand(n) : Decode.preEol(n);
+        String decoded = gauge == Item.Gauge.WEAR ? Decode.lifeBand(n) : Decode.preEol(n, thirdSpare());
         Status s = !supported ? Status.UNSUPPORTED : !r.ok() ? why(r) : n < 0 || n > 255 ? Status.FAILED
             : n == 0 ? Status.UNDEFINED : decoded == null ? Status.RESERVED : Status.REPORTED;
         items.add(new Item(id, HEALTH, label, s, s == Status.REPORTED ? decoded : shortText(s), r.ok() ? r.text : "",
@@ -91,7 +94,8 @@ abstract class Backend {
         + "program/erase cycles, but each maker chooses its own formula and rated limit. The lowest band can still "
         + "cover a lot of ordinary use, so it does not prove that the storage is new.";
     static final String SPARE = "Flash keeps reserved blocks to replace worn ones. Normal: less than 80% of the reserve "
-        + "is used. Warning: 80% is used. Critical: 90% is used. Back up your data if this is not Normal.";
+        + "is used. Warning: 80% is used. ";
+    static final String BACK_UP = " Back up your data if this is not Normal.";
     static final String DATE = "When the memory chip was made, not when the device was built. An old date fits unused "
         + "stock and used parts equally well. It shows age, not use.";
     static final String VENDOR = "The standard reserves these 32 bytes for the maker, and no public meaning was found. "

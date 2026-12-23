@@ -1,5 +1,6 @@
 package org.bananahealth.core;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -73,6 +74,12 @@ public final class Diagnosis {
         if (spare == 1) s.append("Spare blocks are normal. ");
         if (wb > main && main > 0)
             s.append("The write cache is in a higher band. That has several possible causes and is not proof of earlier use. ");
+        List<String> gaps = new ArrayList<>();
+        if (level("life_a") == 0) gaps.add("estimate A");
+        if (level("life_b") == 0) gaps.add("estimate B");
+        if (spare == 0) gaps.add("spare blocks");
+        if (!gaps.isEmpty())
+            s.append("This picture is incomplete. No usable value for: ").append(String.join(", ", gaps)).append(". ");
         return s.append("These values cannot show whether storage is new or where it came from.").toString();
     }
 }

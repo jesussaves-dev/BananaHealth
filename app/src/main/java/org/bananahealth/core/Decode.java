@@ -15,8 +15,9 @@ public final class Decode {
         return code == 11 ? "Past its rated life" : null;
     }
 
-    static String preEol(long code) {
-        return code == 1 ? "Normal" : code == 2 ? "Warning" : code == 3 ? "Critical" : null;
+    /** The two standards share the codes but name code 3 differently. */
+    static String preEol(long code, String third) {
+        return code == 1 ? "Normal" : code == 2 ? "Warning" : code == 3 ? third : null;
     }
 
     /** UFS wManufactureDate: BCD MMYY, so 0423h is April 2023. Null if it is not a date. */
@@ -39,10 +40,12 @@ public final class Decode {
         return hi > 9 || lo > 9 ? -1 : hi * 10 + lo;
     }
 
-    /** UFS wSpecVersion: major in the high byte, minor in the next digit, suffix last. */
+    /** UFS wSpecVersion, BCD: major in the high byte, minor in the next digit, suffix last. Null if not BCD. */
     static String ufsVersion(long v) {
         if (v < 0x0100 || v > 0x9999) return null;
-        String s = "UFS " + (v >> 8) + "." + (v >> 4 & 15);
+        int major = bcd((int) (v >> 8));
+        if (major < 0 || bcd((int) (v & 0xff)) < 0) return null;
+        String s = "UFS " + major + "." + (v >> 4 & 15);
         return (v & 15) == 0 ? s : s + (v & 15);
     }
 
