@@ -358,8 +358,8 @@ public final class MainActivity extends Activity {
         }
         section("Privacy", "BananaHealth has no internet permission, accounts, ads or tracking. Reports leave out serial numbers, "
             + "device identifiers, app names and personal data.");
-        section("About BananaHealth " + BuildConfig.VERSION_NAME, "Unofficial. Not affiliated with BananaOS, and not made, endorsed "
-            + "or supported by its developers. Not affiliated with Anbernic or any storage maker.\n\nMIT licence. The look follows "
+        section("About BananaHealth " + BuildConfig.VERSION_NAME, "Made by the lead maintainer of BananaOS as a separate personal "
+            + "project. Not part of BananaOS. Not affiliated with Anbernic or any storage maker.\n\nMIT licence. The look follows "
             + "the BananaOS graphical profile (MIT). Pixelify Sans and Inter use the SIL Open Font License 1.1.");
     }
 

@@ -1,6 +1,6 @@
 # BananaHealth
 
-> **BananaHealth is an unofficial app. It is not made, endorsed or supported by the BananaOS developers, and is not affiliated with them.** It is also not affiliated with Anbernic or any storage maker. Please [report problems here](https://github.com/jesussaves-dev/BananaHealth/issues), not to them.
+> **BananaHealth is made by the lead maintainer of [BananaOS](https://github.com/Bananalinux/BananaLinux).** It is a separate personal project, not part of BananaOS, and does not have BananaOS Official app status. It is not affiliated with Anbernic or any storage maker. Please [report problems here](https://github.com/jesussaves-dev/BananaHealth/issues).
 
 BananaHealth is an open-source, read-only NAND storage health diagnostic utility for Android handhelds. It shows what the internal storage chip reports about its own health.
 
@@ -104,7 +104,7 @@ BananaHealth was developed with substantial AI assistance. Anthropic's Claude wr
 
 ## Support
 
-BananaHealth is free. If it helps you, you can support its developer at [ko-fi.com/bananaos](https://ko-fi.com/bananaos). This supports this project's maintainer, not the BananaOS developers.
+BananaHealth is free. If it helps you, you can support its developer, who also leads BananaOS, at [ko-fi.com/bananaos](https://ko-fi.com/bananaos).
 
 ## Licences and credits
 
