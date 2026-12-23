@@ -27,8 +27,8 @@ These screenshots were taken on an RG DDS. The Android status bar is cropped out
 
 ## Install
 
-1. Download `BananaHealth-0.1.1.apk` from the [releases page](https://github.com/jesussaves-dev/BananaHealth/releases).
-2. Compare its SHA-256 with the `.sha256` file beside it. On a computer with both files in one folder: `sha256sum -c BananaHealth-0.1.1.apk.sha256`
+1. Download `BananaHealth-0.1.2.apk` from the [releases page](https://github.com/jesussaves-dev/BananaHealth/releases).
+2. Compare its SHA-256 with the `.sha256` file beside it. On a computer with both files in one folder: `sha256sum -c BananaHealth-0.1.2.apk.sha256`
 3. Open the APK on your device. Android may ask you to allow installs from your browser or file manager.
 
 Android 8.0 or later is required. The release is signed with the certificate whose SHA-256 is `fc40dd9a56a0862cc14344e7db1e855da604fd7e4bf8da28b3a518b83657083d`.
@@ -39,7 +39,7 @@ Android 8.0 or later is required. The release is signed with the certificate who
 |---|---|
 | RG DDS, UFS 4.0, Android 16 | Tested with Magisk root |
 | Other devices with UFS storage | Should work with root, not tested |
-| Devices with eMMC storage | Tested with synthetic data only |
+| Devices with eMMC storage | Tested with synthetic data only, never on a physical eMMC chip |
 | SD cards, USB drives, NVMe | Not supported |
 
 What appears depends on what the chip, kernel and Android version expose. The raw descriptor check needs a 64-bit ARM device.
@@ -97,6 +97,7 @@ It prints the SHA-256. The checked-in file is `f827f37d33cbf65970d2595f00cf39384
 | `app/src/main/java/org/bananahealth/core/` | UFS and eMMC backends, decoding, reports |
 | `docs/METHODOLOGY.md` | What is read, how it is decoded, limits |
 | `docs/TEST-RESULTS.md` | What was tested, and what was not |
+| `CHANGELOG.md` | What changed in each version |
 
 ## AI-assisted development
 
@@ -110,6 +111,7 @@ BananaHealth is free. If it helps you, you can support its developer, who also l
 
 BananaHealth is under the [MIT licence](LICENSE). Third-party licence texts are in `licenses/` and in the APK.
 
+- The 0.1.2 corrections came from comparing BananaHealth with [FlashScope](https://github.com/retro-citizen/FlashScope) by retro-citizen, which already handled several of these cases correctly. No FlashScope code is used. FlashScope's author was not involved in the comparison and has not endorsed BananaHealth.
 - The look follows the [BananaOS](https://github.com/Bananalinux/BananaLinux) graphical profile, MIT, by JorreFog and the Banana contributors.
 - Pixelify Sans (a modified build) and Inter are under the SIL Open Font License 1.1.
 - `native/scsi_bsg_ufs.h` is a Linux user-space header, GPL-2.0 with the Linux syscall note.
