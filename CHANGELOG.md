@@ -2,7 +2,7 @@
 
 ## 0.1.2
 
-Not yet released.
+Released on 23 December 2026.
 
 ### Fixed
 
