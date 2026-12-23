@@ -50,7 +50,7 @@ abstract class Backend {
     }
 
     void add(String id, String section, String label, Status s, String value, String raw, String source, String explain) {
-        items.add(new Item(id, section, label, s, value, raw, source, explain, Item.Gauge.NONE, 0));
+        items.add(new Item(id, section, label, s, value, raw, source, explain, Item.Gauge.NONE, 0, ""));
     }
 
     void code(String id, String label, Item.Gauge gauge, Reading r, boolean supported, String source, String explain) {
@@ -59,7 +59,7 @@ abstract class Backend {
         Status s = !supported ? Status.UNSUPPORTED : !r.ok() ? why(r) : n < 0 || n > 255 ? Status.FAILED
             : n == 0 ? Status.UNDEFINED : decoded == null ? Status.RESERVED : Status.REPORTED;
         items.add(new Item(id, HEALTH, label, s, s == Status.REPORTED ? decoded : shortText(s), r.ok() ? r.text : "",
-            source, explain, gauge, s == Status.REPORTED ? (int) n : 0));
+            source, explain, gauge, s == Status.REPORTED ? (int) n : 0, thirdSpare()));
     }
 
     /** Facts no standard UFS or eMMC field carries. Listed so that their absence is explicit. */

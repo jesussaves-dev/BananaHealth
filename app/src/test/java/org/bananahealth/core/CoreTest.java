@@ -265,6 +265,8 @@ public class CoreTest {
 
     @Test public void thirdSpareStageKeepsEachStandardsName() throws IOException {
         Map<String, String> m = emmc();
+        assertEquals("Urgent", run(m).item("pre_eol").lastStage);
+        assertEquals("Critical", run(audit()).item("pre_eol").lastStage);
         m.put("mmc.pre_eol_info", "V\t0x03");
         Item emmc = run(m).item("pre_eol");
         assertEquals("Urgent", emmc.value);
